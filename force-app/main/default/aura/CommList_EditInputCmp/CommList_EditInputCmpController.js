@@ -157,7 +157,17 @@
     component.set('v.value', helper.formatNumber(component, valueChanged));
   },
   handleKeyUp: function(component, event, helper) {
-    if (event.keyCode >= 64 && event.keyCode <= 126) {
+    // Don't block shortcuts such as Ctrl+C / Ctrl+V / Ctrl+A
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+
+    // Judge by the character that was actually typed (event.key), not by keyCode.
+    // event.key is the same for the top-row digits and the numeric keypad.
+    // Control keys (Enter, Backspace, Tab, arrows...) have a multi-character key name and pass through.
+    const key = event.key;
+
+    if (key && key.length === 1 && !/[0-9.,+\-]/.test(key)) {
       event.preventDefault();
     }
   }

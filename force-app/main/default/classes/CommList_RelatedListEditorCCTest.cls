@@ -447,7 +447,9 @@ public class CommList_RelatedListEditorCCTest {
     insert lstContact;
 
     String objectName = 'Contact';
-    String fields = 'Id,Name, MailingAddress, RecordTypeid, AccountId, CreatedDate,OwnerId, DoNotCall, CleanStatus';
+    // Use only fields that exist in every org.
+    // RecordTypeId (no record types) and CleanStatus (Data.com Clean) are org-dependent and break this test.
+    String fields = 'Id,Name, MailingAddress, AccountId, CreatedDate,OwnerId, DoNotCall';
     String limitRecs = '10';
     String recordId = acc.Id;
     String sObjectName = 'Account';

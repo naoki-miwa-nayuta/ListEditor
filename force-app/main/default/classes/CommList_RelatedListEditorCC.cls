@@ -278,10 +278,15 @@ public with sharing class CommList_RelatedListEditorCC {
               feildType = Schema.DisplayType.String;
             }
           } else {
-            feildType = objectDescribeData.fields.getMap()
-              .get(field.trim())
-              .getDescribe()
-              .getType();
+            Schema.SObjectField fieldToken = objectDescribeData.fields.getMap()
+              .get(field.trim());
+
+            if (fieldToken == null) {
+              // The field does not exist in this org: leave it out of the search condition
+              // instead of failing with a NullPointerException.
+              continue;
+            }
+            feildType = fieldToken.getDescribe().getType();
           }
 
           String escapeSearchText = String.escapeSingleQuotes(
